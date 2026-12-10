@@ -1,443 +1,277 @@
-# Module 10
+EXP NO:16 C PROGRAM TO SEARCH A GIVEN ELEMENT IN THE GIVEN LINKED LIST.
+Aim:
+To write a C program to search a given element in the given linked list.
 
-## Experiment 16. Search a singly linked list
+Algorithm:
+1.	Define the structure for a node in a linked list.
+2.	Define the search function to find a specific character in the linked list.
+3.	Initialize the head of the linked list as needed.
+4.	Call the search function and perform other linked list operations as needed.
+ 
+Program:
 
-**Aim**
-
-Search a singly linked list.
-
-**Algorithm**
-
-1. Build a list from the input count and characters. Read the character to find.
-2. Walk from head and report the first matching position, counting from one. Report a missing match and release the nodes.
-
-**Program** · [C source](programs/exp16.c)
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-typedef struct Node {
-    char data;
+~~~
+struct Node{
+    float data; 
     struct Node *next;
-} Node;
+}*head;
 
-static Node *head;
-static Node *tail;
-
-int append(char value) {
-    Node *node = malloc(sizeof *node);
-    if (!node) return 0;
-    node->data = value;
-    node->next = NULL;
-    if (tail) tail->next = node;
-    else head = node;
-    tail = node;
-    return 1;
-}
-
-int search(char target) {
-    int position = 1;
-    for (Node *p = head; p; p = p->next, ++position)
-        if (p->data == target) return position;
-    return 0;
-}
-
-void clear(void) {
-    while (head) {
-        Node *next = head->next;
-        free(head);
-        head = next;
-    }
-    tail = NULL;
-}
-
-int main(void) {
-    int count;
-    if (scanf("%d", &count) != 1 || count < 0) return 1;
-    for (int i = 0; i < count; ++i) {
-        char value;
-        if (scanf(" %c", &value) != 1 || !append(value)) {
-            clear();
-            return 1;
+void search(float data)
+{
+    struct Node *current=head;
+    int count=1;
+    int flag=0;
+    while(current!=NULL)
+    {
+        if(current->data==data)
+        {
+            printf("item %.2f found at location %d",current->data,count);
+            flag++;
         }
+        count++;
+        current=current->next;
     }
-    char target;
-    if (scanf(" %c", &target) != 1) { clear(); return 1; }
-    int position = search(target);
-    if (position) printf("Found at position %d\n", position);
-    else puts("Element not found.");
-    clear();
-    return 0;
+    if(flag==0)
+    {
+        printf("Item not found");
+    }
 }
-```
+~~~
 
-**Sample input**
 
-```text
-3
-A B C
-B
-```
+Output:
 
-**Output**
+<img width="831" height="474" alt="725382964-45568424-6d52-4b02-84e2-1d2ccf3d8b97" src="https://github.com/user-attachments/assets/410f040b-a4d2-4e0f-9cfa-490062f47161" />
 
-![Terminal run for experiment 16](outputs/exp16.png)
 
-**Result**
 
-The program compiled and produced the sample output shown above.
 
-## Experiment 17. Append a character to a singly linked list
+Result:
+Thus, the program to search a given element in the given linked list is verified successfully.
 
-**Aim**
 
-Append a character to a singly linked list.
+ 
+EXP NO:17  PROGRAM TO INSERT A NODE IN A LINKED LIST.
+Aim:
+To write a C program to insert a node in a linked list.
+Algorithm:
+1.	Define the structure for a node in a linked list
+2.	Define the insert function to insert a new node with character data at the end of the linked list.
+3.	Initialize the head of the linked list as needed.
+4.	Call the insert function and perform other linked list operations as needed.
+ 
+Program:
 
-**Algorithm**
-
-1. Read a count followed by characters. For each character, allocate a node whose next pointer is null.
-2. Link the old tail to the new node, or initialize head for the first node. Update tail and display the list.
-
-**Program** · [C source](programs/exp17.c)
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-typedef struct Node {
-    char data;
+~~~
+struct Node{
+    float data; 
     struct Node *next;
-} Node;
+}*head;
 
-static Node *head;
-static Node *tail;
-
-int append(char value) {
-    Node *node = malloc(sizeof *node);
-    if (!node) return 0;
-    node->data = value;
-    node->next = NULL;
-    if (tail) tail->next = node;
-    else head = node;
-    tail = node;
-    return 1;
-}
-
-void display(void) {
-    if (!head) { puts("List is empty."); return; }
-    for (Node *p = head; p; p = p->next)
-        printf("%c%c", p->data, p->next ? ' ' : '\n');
-}
-
-void clear(void) {
-    while (head) {
-        Node *next = head->next;
-        free(head);
-        head = next;
-    }
-    tail = NULL;
-}
-
-int main(void) {
-    int count;
-    if (scanf("%d", &count) != 1 || count < 0) return 1;
-    for (int i = 0; i < count; ++i) {
-        char value;
-        if (scanf(" %c", &value) != 1 || !append(value)) {
-            clear();
-            return 1;
+void search(float data)
+{
+    struct Node *current=head;
+    int count=1;
+    int flag=0;
+    while(current!=NULL)
+    {
+        if(current->data==data)
+        {
+            printf("item %.2f found at location %d",current->data,count);
+            flag++;
         }
+        count++;
+        current=current->next;
     }
-    display();
-    clear();
-    return 0;
+    if(flag==0)
+    {
+        printf("Item not found");
+    }
 }
-```
+~~~
 
-**Sample input**
+Output:
 
-```text
-3
-A B C
-```
+<img width="831" height="474" alt="725382964-45568424-6d52-4b02-84e2-1d2ccf3d8b97" src="https://github.com/user-attachments/assets/d242fe11-9855-4b96-a018-4deffe944dbf" />
 
-**Output**
 
-![Terminal run for experiment 17](outputs/exp17.png)
+ 
+Result:
+Thus, the program to insert a node in a linked list is verified successfully.
 
-**Result**
 
-The program compiled and produced the sample output shown above.
+ 
+EXP NO:18 C PROGRAM TO TRAVERSE A DOUBLY LINKED LIST
+Aim:
+To write a C program to traverse a doubly linked list.
 
-## Experiment 18. Traverse a doubly linked list
+Algorithm:
+1.	Initialize a temporary pointer (temp) to the head of the list.
+2.	Use a while loop to traverse the list until the end (temp == NULL) is reached.
+3.	Inside the loop, print the data of the current node.
+4.	Move to the next node by updating the temp pointer to point to the next node (temp = temp->next).
+ 
+Program:
 
-**Aim**
-
-Traverse a doubly linked list.
-
-**Algorithm**
-
-1. Read a count followed by integers and build nodes with both next and prev links.
-2. Follow next from head to print the first line, then prev from tail to print the reverse traversal.
-
-**Program** · [C source](programs/exp18.c)
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-typedef struct Node {
-    int data;
+~~~
+struct Node{
+    int data; 
     struct Node *next;
+}*head;
+
+
+void insert(int data)
+{
+    struct Node *nnode;
+    nnode=(struct Node*)malloc(sizeof(struct Node));
+    nnode->data=data;
+    nnode->next=NULL;
+    
+    struct Node *current=head;
+    if(head==NULL)
+    {
+        head=nnode;
+        return;
+    }
+    while(current->next!=NULL)
+    {
+        current=current->next;
+    }
+    current->next=nnode;
+    
+}
+~~~
+
+
+Output:
+
+<img width="376" height="494" alt="725384194-f560cf63-0ea2-4404-a3de-f1b5ff73da6e" src="https://github.com/user-attachments/assets/1f0dbdce-ee84-48ab-aebe-4e447758e8f6" />
+
+
+
+Result:
+Thus, the program to traverse a doubly linked list is verified successfully. 
+
+
+
+EXP NO:19 C PROGRAM TO INSERT AN ELEMENT IN DOUBLY LINKED LIST
+Aim:
+To write a C program to insert an element in doubly linked list
+
+Algorithm:
+1.	Create a new node (newNode) and allocate memory for it.
+2.	Set the data of the new node to the provided value.
+3.	If the list is empty, set the new node as the head.
+4.	If the list is not empty, traverse the list to find the last node.
+5.	Set the new node's prev pointer to the last node and update the last node's next pointer to the new node.
+ 
+Program:
+
+~~~
+struct Node{
+    char data; 
+    struct Node *next;
+}*head;
+
+
+void insert(char data)
+{
+    struct Node *nnode;
+    nnode=(struct Node *)malloc(sizeof(struct Node));
+    nnode->data=data;
+    nnode->next=NULL;
+    
+    struct Node *current=head;
+    if(head==NULL)
+    {
+        head=nnode;
+    }
+    else
+    {
+        while(current->next!=NULL)
+        {
+            current=current->next;
+        }
+        current->next=nnode;
+    }
+    
+    
+}
+
+~~~
+
+Output:
+
+<img width="399" height="467" alt="725384825-9824d777-e2e8-43ce-a593-0a4a10d43993" src="https://github.com/user-attachments/assets/ac509bb1-697d-40a5-afc9-bbf37b6e1dd2" />
+
+
+
+Result:
+Thus, the program to insert an element in doubly linked list is verified successfully.
+
+
+
+
+EXP NO:20 C FUNCTION TO DELETE A GIVEN ELEMENT IN THE GIVEN LINKED LIST
+
+
+
+
+Aim:
+To write a C function that deletes a given element from a linked list.
+
+Algorithm:
+1.	Check if the Linked List is Empty:
+o	If the head of the linked list is NULL, print a message indicating the list is empty and exit the function.
+2.	Traverse the Linked List:
+o	Start from the head node and iterate through the list to find the node that contains the given element (data).
+3.	Handle Deletion of the First Node:
+o	If the element to be deleted is found in the head node:
+	Update the head of the linked list to point to the next node (i.e., head = head->next).
+	Free the memory allocated to the node to be deleted.
+	Exit the function.
+4.	Traverse and Delete from the Middle or End:
+o	If the element is not in the head node, continue traversing the list by checking each node’s next pointer.
+o	When the node with the element is found, update the previous node’s next pointer to point to the next node of the node to be deleted (prev->next = current->next).
+o	Free the memory allocated to the node to be deleted.
+5.	Handle the Case when the Element is Not Found:
+o	If the element is not found in any node, print a message indicating the element is not present in the list.
+6.	End the Function.
+
+
+Program:
+~~~
+struct Node{
+    int data; 
     struct Node *prev;
-} Node;
-
-static Node *head;
-static Node *tail;
-
-int append(int value) {
-    Node *node = malloc(sizeof *node);
-    if (!node) return 0;
-    node->data = value;
-    node->next = NULL;
-    node->prev = tail;
-    if (tail) tail->next = node;
-    else head = node;
-    tail = node;
-    return 1;
-}
-
-void display(void) {
-    if (!head) { puts("List is empty."); return; }
-    for (Node *p = head; p; p = p->next)
-        printf("%d%c", p->data, p->next ? ' ' : '\n');
-    for (Node *p = tail; p; p = p->prev)
-        printf("%d%c", p->data, p->prev ? ' ' : '\n');
-}
-
-void clear(void) {
-    while (head) {
-        Node *next = head->next;
-        free(head);
-        head = next;
-    }
-    tail = NULL;
-}
-
-int main(void) {
-    int count;
-    if (scanf("%d", &count) != 1 || count < 0) return 1;
-    for (int i = 0; i < count; ++i) {
-        int value;
-        if (scanf("%d", &value) != 1 || !append(value)) {
-            clear();
-            return 1;
-        }
-    }
-    display();
-    clear();
-    return 0;
-}
-```
-
-**Sample input**
-
-```text
-3
-10 20 30
-```
-
-**Output**
-
-![Terminal run for experiment 18](outputs/exp18.png)
-
-**Result**
-
-The program compiled and produced the sample output shown above.
-
-## Experiment 19. Append to a doubly linked list
-
-**Aim**
-
-Append to a doubly linked list.
-
-**Algorithm**
-
-1. Read a count followed by integers. Allocate a node for each value and point its prev link at the old tail.
-2. Link the old tail forward, update the tail, and display the list from head.
-
-**Program** · [C source](programs/exp19.c)
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-typedef struct Node {
-    int data;
     struct Node *next;
-    struct Node *prev;
-} Node;
-
-static Node *head;
-static Node *tail;
-
-int append(int value) {
-    Node *node = malloc(sizeof *node);
-    if (!node) return 0;
-    node->data = value;
-    node->next = NULL;
-    node->prev = tail;
-    if (tail) tail->next = node;
-    else head = node;
-    tail = node;
-    return 1;
-}
-
-void display(void) {
-    if (!head) { puts("List is empty."); return; }
-    for (Node *p = head; p; p = p->next)
-        printf("%d%c", p->data, p->next ? ' ' : '\n');
-}
-
-void clear(void) {
-    while (head) {
-        Node *next = head->next;
-        free(head);
-        head = next;
+}*head;
+void delete()
+{
+    if(head!=0)
+    {
+        printf("node deleted\n");
+        head=head->next;
     }
-    tail = NULL;
-}
-
-int main(void) {
-    int count;
-    if (scanf("%d", &count) != 1 || count < 0) return 1;
-    for (int i = 0; i < count; ++i) {
-        int value;
-        if (scanf("%d", &value) != 1 || !append(value)) {
-            clear();
-            return 1;
-        }
+    else
+    {
+        printf("UNDERFLOW\n");
     }
-    display();
-    clear();
-    return 0;
 }
-```
+~~~
 
-**Sample input**
+Output:
 
-```text
-3
-10 20 30
-```
+<img width="481" height="677" alt="725385575-b90139ee-862c-45bc-a207-d4a5f6f84de4" src="https://github.com/user-attachments/assets/431f5483-0ffa-4a4d-9fde-13d798846d3c" />
 
-**Output**
 
-![Terminal run for experiment 19](outputs/exp19.png)
 
-**Result**
 
-The program compiled and produced the sample output shown above.
 
-## Experiment 20. Delete a given value from a singly linked list
 
-**Aim**
+Result:
+Thus, the function that deletes a given element from a linked list is verified successfully.
 
-Delete a given value from a singly linked list.
 
-**Algorithm**
 
-1. Build the list, then read the value to remove. Walk the list while tracking the previous node.
-2. Unlink and free the first match, updating head or tail as needed. Report an empty list or missing value and display the survivors.
 
-**Program** · [C source](programs/exp20.c)
-
-```c
-#include <stdio.h>
-#include <stdlib.h>
-
-typedef struct Node {
-    int data;
-    struct Node *next;
-} Node;
-
-static Node *head;
-static Node *tail;
-
-int append(int value) {
-    Node *node = malloc(sizeof *node);
-    if (!node) return 0;
-    node->data = value;
-    node->next = NULL;
-    if (tail) tail->next = node;
-    else head = node;
-    tail = node;
-    return 1;
-}
-
-void delete_first(int target) {
-    if (!head) { puts("List is empty."); return; }
-    Node *previous = NULL;
-    Node *current = head;
-    while (current && current->data != target) {
-        previous = current;
-        current = current->next;
-    }
-    if (!current) { puts("Element not found."); return; }
-    if (previous) previous->next = current->next;
-    else head = current->next;
-    if (tail == current) tail = previous;
-    free(current);
-    printf("Deleted %d\n", target);
-}
-
-void display(void) {
-    if (!head) { puts("List is empty."); return; }
-    for (Node *p = head; p; p = p->next)
-        printf("%d%c", p->data, p->next ? ' ' : '\n');
-}
-
-void clear(void) {
-    while (head) {
-        Node *next = head->next;
-        free(head);
-        head = next;
-    }
-    tail = NULL;
-}
-
-int main(void) {
-    int count;
-    if (scanf("%d", &count) != 1 || count < 0) return 1;
-    for (int i = 0; i < count; ++i) {
-        int value;
-        if (scanf("%d", &value) != 1 || !append(value)) {
-            clear();
-            return 1;
-        }
-    }
-    int target;
-    if (scanf("%d", &target) != 1) { clear(); return 1; }
-    delete_first(target);
-    display();
-    clear();
-    return 0;
-}
-```
-
-**Sample input**
-
-```text
-3
-10 20 30
-20
-```
-
-**Output**
-
-![Terminal run for experiment 20](outputs/exp20.png)
-
-**Result**
-
-The program compiled and produced the sample output shown above.
